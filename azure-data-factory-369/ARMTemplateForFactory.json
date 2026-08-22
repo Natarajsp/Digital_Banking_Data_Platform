@@ -377,7 +377,7 @@
 															"value": "@pipeline().parameters.p_last_watermark",
 															"type": "Expression"
 														},
-														"type": "Datetime"
+														"type": "String"
 													}
 												}
 											},
@@ -418,7 +418,7 @@
 														"type": "Int32"
 													},
 													"last_watermark": {
-														"type": "Datetime"
+														"type": "String"
 													}
 												}
 											},
@@ -728,7 +728,7 @@
 															"value": "@pipeline().parameters.p_last_watermark",
 															"type": "Expression"
 														},
-														"type": "Datetime"
+														"type": "String"
 													}
 												}
 											},
@@ -817,7 +817,7 @@
 															"value": "@activity('LKP_Watermark_INCREMENTAL').output.firstRow.new_watermark",
 															"type": "Expression"
 														},
-														"type": "Datetime"
+														"type": "String"
 													}
 												}
 											},
@@ -881,7 +881,7 @@
 															"value": "@activity('LKP_Watermark_INCREMENTAL').output.firstRow.new_watermark",
 															"type": "Expression"
 														},
-														"type": "Datetime"
+														"type": "String"
 													},
 													"status": {
 														"value": "SUCCESS",
@@ -1190,7 +1190,76 @@
 											"type": "PipelineReference"
 										},
 										"waitOnCompletion": true,
-										"parameters": {}
+										"parameters": {
+											"p_config_id": {
+												"value": "@item().config_id",
+												"type": "Expression"
+											},
+											"p_source_system": {
+												"value": "@item().source_system",
+												"type": "Expression"
+											},
+											"p_source_type": {
+												"value": "@item().source_type",
+												"type": "Expression"
+											},
+											"p_source_schema": {
+												"value": "@item().source_schema",
+												"type": "Expression"
+											},
+											"p_source_table": {
+												"value": "@item().source_table",
+												"type": "Expression"
+											},
+											"p_source_path": {
+												"value": "@item().source_path",
+												"type": "Expression"
+											},
+											"p_target_schema": {
+												"value": "@item().source_schema",
+												"type": "Expression"
+											},
+											"p_target_table": {
+												"value": "@item().target_table",
+												"type": "Expression"
+											},
+											"p_target_path": {
+												"value": "@item().target_path",
+												"type": "Expression"
+											},
+											"p_watermark_column": {
+												"value": "@item().watermark_column",
+												"type": "Expression"
+											},
+											"p_last_watermark": {
+												"value": "@item().last_watermark",
+												"type": "Expression"
+											},
+											"p_load_type": {
+												"value": "@item().load_type",
+												"type": "Expression"
+											},
+											"p_primary_key_column": {
+												"value": "@item().primary_key_column",
+												"type": "Expression"
+											},
+											"p_file_format": {
+												"value": "@item().file_format",
+												"type": "Expression"
+											},
+											"p_created_date": {
+												"value": "@item().created_date",
+												"type": "Expression"
+											},
+											"p_is_active": {
+												"value": "@item().is_active",
+												"type": "Expression"
+											},
+											"p_modified_date": {
+												"value": "@item().modified_date",
+												"type": "Expression"
+											}
+										}
 									}
 								}
 							]
