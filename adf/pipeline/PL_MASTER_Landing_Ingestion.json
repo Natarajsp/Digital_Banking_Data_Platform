@@ -73,7 +73,29 @@
 									"referenceName": "PL_CHILD_Source_To_Landing",
 									"type": "PipelineReference"
 								},
-								"waitOnCompletion": true
+								"waitOnCompletion": true,
+								"parameters": {
+									"p_config_id": {
+										"value": "@item().config_id",
+										"type": "Expression"
+									},
+									"p_source_system": "@item().source_system",
+									"p_source_type": "@item().source_type",
+									"p_source_schema": "@item().source_schema",
+									"p_source_table": "@item().source_table",
+									"p_source_path": "@item().source_path",
+									"p_target_schema": "@item().source_schema",
+									"p_target_table": "@item().target_table",
+									"p_target_path": "@item().target_path",
+									"p_watermark_column": "@item().watermark_column",
+									"p_last_watermark": "@item().last_watermark",
+									"p_load_type": "@item().load_type",
+									"p_primary_key_column": "@item().primary_key_column",
+									"p_file_format": "@item().file_format",
+									"p_created_date": "@item().created_date",
+									"p_is_active": "@item().is_active",
+									"p_modified_date": "@item().modified_date"
+								}
 							}
 						}
 					]

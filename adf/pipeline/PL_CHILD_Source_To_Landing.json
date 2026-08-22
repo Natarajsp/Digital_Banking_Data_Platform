@@ -135,7 +135,7 @@
 													"value": "@pipeline().parameters.p_last_watermark",
 													"type": "Expression"
 												},
-												"type": "Datetime"
+												"type": "String"
 											}
 										}
 									},
@@ -176,7 +176,7 @@
 												"type": "Int32"
 											},
 											"last_watermark": {
-												"type": "Datetime"
+												"type": "String"
 											}
 										}
 									},
@@ -486,7 +486,7 @@
 													"value": "@pipeline().parameters.p_last_watermark",
 													"type": "Expression"
 												},
-												"type": "Datetime"
+												"type": "String"
 											}
 										}
 									},
@@ -575,7 +575,7 @@
 													"value": "@activity('LKP_Watermark_INCREMENTAL').output.firstRow.new_watermark",
 													"type": "Expression"
 												},
-												"type": "Datetime"
+												"type": "String"
 											}
 										}
 									},
@@ -639,7 +639,7 @@
 													"value": "@activity('LKP_Watermark_INCREMENTAL').output.firstRow.new_watermark",
 													"type": "Expression"
 												},
-												"type": "Datetime"
+												"type": "String"
 											},
 											"status": {
 												"value": "SUCCESS",
