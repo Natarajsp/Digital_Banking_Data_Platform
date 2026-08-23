@@ -486,7 +486,7 @@
 													"value": "@pipeline().parameters.p_last_watermark",
 													"type": "Expression"
 												},
-												"type": "String"
+												"type": "Datetime"
 											}
 										}
 									},
@@ -575,7 +575,7 @@
 													"value": "@activity('LKP_Watermark_INCREMENTAL').output.firstRow.new_watermark",
 													"type": "Expression"
 												},
-												"type": "String"
+												"type": "Datetime"
 											}
 										}
 									},
@@ -639,7 +639,7 @@
 													"value": "@activity('LKP_Watermark_INCREMENTAL').output.firstRow.new_watermark",
 													"type": "Expression"
 												},
-												"type": "String"
+												"type": "Datetime"
 											},
 											"status": {
 												"value": "SUCCESS",
