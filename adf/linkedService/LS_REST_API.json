@@ -1,0 +1,17 @@
+{
+	"name": "LS_REST_API",
+	"properties": {
+		"parameters": {
+			"source_path": {
+				"type": "String"
+			}
+		},
+		"annotations": [],
+		"type": "HttpServer",
+		"typeProperties": {
+			"url": "@{linkedService().source_path}",
+			"enableServerCertificateValidation": true,
+			"authenticationType": "Anonymous"
+		}
+	}
+}
