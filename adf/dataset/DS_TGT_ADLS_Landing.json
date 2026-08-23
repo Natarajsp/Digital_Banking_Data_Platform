@@ -22,7 +22,7 @@
 			"location": {
 				"type": "AzureBlobFSLocation",
 				"fileName": {
-					"value": "@concat(dataset().target_file_name, '.',dataset().target_file_format)",
+					"value": "@concat(dataset().target_file_name, '_', formatDateTime(utcNow(),'yyyyMMdd_HHmmss'), '.', dataset().target_file_format)",
 					"type": "Expression"
 				},
 				"fileSystem": {
