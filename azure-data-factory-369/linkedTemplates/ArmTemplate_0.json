@@ -802,13 +802,6 @@
 													"status": {
 														"value": "SUCCESS",
 														"type": "String"
-													},
-													"error_message": {
-														"value": {
-															"value": "@activity('CPY_FULL_Source_To_Landing').error.message",
-															"type": "Expression"
-														},
-														"type": "String"
 													}
 												}
 											},
@@ -1082,7 +1075,7 @@
 												"source": {
 													"type": "AzureSqlSource",
 													"sqlReaderQuery": {
-														"value": "@concat(\n    'SELECT MAX(', \n    pipeline().parameters.p_watermark_column, \n    ') AS new_watermark FROM ',\n    pipeline().parameters.p_source_schema, '.', \n    pipeline().parameters.p_source_table\n)",
+														"value": "@concat(\n    'SELECT MAX(TRY_CONVERT(DATETIME2, ', \n    pipeline().parameters.p_watermark_column, \n    ', 103)) AS new_watermark FROM ',\n    pipeline().parameters.p_source_schema, '.', \n    pipeline().parameters.p_source_table\n)",
 														"type": "Expression"
 													},
 													"queryTimeout": "02:00:00",
@@ -1207,13 +1200,6 @@
 													},
 													"status": {
 														"value": "SUCCESS",
-														"type": "String"
-													},
-													"error_message": {
-														"value": {
-															"value": "@activity('CPY_INCREMENTAL_Source_To_Landing').error.message",
-															"type": "Expression"
-														},
 														"type": "String"
 													}
 												}
