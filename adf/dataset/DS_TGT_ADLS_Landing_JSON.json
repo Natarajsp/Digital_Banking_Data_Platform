@@ -1,0 +1,40 @@
+{
+	"name": "DS_TGT_ADLS_Landing_JSON",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_ADLS_Gen2",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"target_path": {
+				"type": "string"
+			},
+			"target_file_name": {
+				"type": "string"
+			},
+			"target_file_format": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "Json",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": {
+					"value": "@concat(dataset().target_file_name, '.', dataset().target_file_format)",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@concat(utcNow())",
+					"type": "Expression"
+				},
+				"fileSystem": {
+					"value": "@dataset().target_path",
+					"type": "Expression"
+				}
+			}
+		},
+		"schema": {}
+	}
+}

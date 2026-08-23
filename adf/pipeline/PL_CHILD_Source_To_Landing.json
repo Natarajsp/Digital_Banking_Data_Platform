@@ -145,47 +145,6 @@
 									}
 								},
 								{
-									"name": "SP_update_Audit_new_watermark",
-									"type": "SqlServerStoredProcedure",
-									"state": "Inactive",
-									"onInactiveMarkAs": "Succeeded",
-									"dependsOn": [
-										{
-											"activity": "LKP_Watermark",
-											"dependencyConditions": [
-												"Succeeded"
-											]
-										}
-									],
-									"policy": {
-										"timeout": "0.12:00:00",
-										"retry": 0,
-										"retryIntervalInSeconds": 30,
-										"secureOutput": false,
-										"secureInput": false
-									},
-									"userProperties": [],
-									"typeProperties": {
-										"storedProcedureName": "[dbo].[SP_update_Audit_new_watermark]",
-										"storedProcedureParameters": {
-											"config_id": {
-												"value": {
-													"value": "@pipeline().parameters.p_config_id",
-													"type": "Expression"
-												},
-												"type": "Int32"
-											},
-											"last_watermark": {
-												"type": "String"
-											}
-										}
-									},
-									"linkedServiceName": {
-										"referenceName": "LS_AzureSQL",
-										"type": "LinkedServiceReference"
-									}
-								},
-								{
 									"name": "SP_etl_audit_complete_FULL",
 									"type": "SqlServerStoredProcedure",
 									"dependsOn": [
@@ -247,47 +206,6 @@
 									}
 								},
 								{
-									"name": "LKP_Watermark",
-									"type": "Lookup",
-									"state": "Inactive",
-									"onInactiveMarkAs": "Succeeded",
-									"dependsOn": [],
-									"policy": {
-										"timeout": "0.12:00:00",
-										"retry": 0,
-										"retryIntervalInSeconds": 30,
-										"secureOutput": false,
-										"secureInput": false
-									},
-									"userProperties": [],
-									"typeProperties": {
-										"source": {
-											"type": "AzureSqlSource",
-											"sqlReaderQuery": {
-												"value": "@concat(\n    'SELECT MAX(', \n    pipeline().parameters.p_watermark_column, \n    ') AS new_watermark FROM ',\n    pipeline().parameters.p_source_schema, '.', \n    pipeline().parameters.p_source_table\n)",
-												"type": "Expression"
-											},
-											"queryTimeout": "02:00:00",
-											"partitionOption": "None"
-										},
-										"dataset": {
-											"referenceName": "DS_SRC_AZURESQL",
-											"type": "DatasetReference",
-											"parameters": {
-												"table_schema": {
-													"value": "@pipeline().parameters.p_source_schema",
-													"type": "Expression"
-												},
-												"table_name": {
-													"value": "@pipeline().parameters.p_source_table",
-													"type": "Expression"
-												}
-											}
-										},
-										"firstRowOnly": true
-									}
-								},
-								{
 									"name": "SP_etl_audit_complete_FAILED_FULL",
 									"type": "SqlServerStoredProcedure",
 									"dependsOn": [
@@ -343,7 +261,7 @@
 											},
 											"error_message": {
 												"value": {
-													"value": "@activity('CPY_FULL_Source_To_Landing').error.message",
+													"value": "@activity('CPY_FULL_Source_To_Landing').Error.Message",
 													"type": "Expression"
 												},
 												"type": "String"
@@ -701,7 +619,7 @@
 											},
 											"error_message": {
 												"value": {
-													"value": "@activity('CPY_INCREMENTAL_Source_To_Landing').error.message",
+													"value": "@activity('CPY_INCREMENTAL_Source_To_Landing').Error.Message",
 													"type": "Expression"
 												},
 												"type": "String"
@@ -744,29 +662,245 @@
 							]
 						},
 						{
-							"value": "REST_API_FULL",
-							"activities": [
-								{
-									"name": "Wait5",
-									"type": "Wait",
-									"dependsOn": [],
-									"userProperties": [],
-									"typeProperties": {
-										"waitTimeInSeconds": 1
-									}
-								}
-							]
-						},
-						{
 							"value": "REST_API_INCREMENTAL",
 							"activities": [
 								{
-									"name": "Wait6",
-									"type": "Wait",
+									"name": "SP_Audit_Start_REST_API",
+									"type": "SqlServerStoredProcedure",
 									"dependsOn": [],
+									"policy": {
+										"timeout": "0.12:00:00",
+										"retry": 0,
+										"retryIntervalInSeconds": 30,
+										"secureOutput": false,
+										"secureInput": false
+									},
 									"userProperties": [],
 									"typeProperties": {
-										"waitTimeInSeconds": 1
+										"storedProcedureName": "[dbo].[SP_Audit_Start]",
+										"storedProcedureParameters": {
+											"config_id": {
+												"value": {
+													"value": "@pipeline().parameters.p_config_id",
+													"type": "Expression"
+												},
+												"type": "Int32"
+											},
+											"pipeline_run_id": {
+												"value": {
+													"value": "@pipeline().RunId",
+													"type": "Expression"
+												},
+												"type": "String"
+											}
+										}
+									},
+									"linkedServiceName": {
+										"referenceName": "LS_AzureSQL",
+										"type": "LinkedServiceReference"
+									}
+								},
+								{
+									"name": "CPY_REST_API_Load",
+									"type": "Copy",
+									"dependsOn": [
+										{
+											"activity": "SP_Audit_Start_REST_API",
+											"dependencyConditions": [
+												"Succeeded"
+											]
+										}
+									],
+									"policy": {
+										"timeout": "0.12:00:00",
+										"retry": 0,
+										"retryIntervalInSeconds": 30,
+										"secureOutput": false,
+										"secureInput": false
+									},
+									"userProperties": [],
+									"typeProperties": {
+										"source": {
+											"type": "JsonSource",
+											"storeSettings": {
+												"type": "HttpReadSettings",
+												"requestMethod": "GET"
+											},
+											"formatSettings": {
+												"type": "JsonReadSettings"
+											}
+										},
+										"sink": {
+											"type": "JsonSink",
+											"storeSettings": {
+												"type": "AzureBlobFSWriteSettings"
+											},
+											"formatSettings": {
+												"type": "JsonWriteSettings"
+											}
+										},
+										"enableStaging": false
+									},
+									"inputs": [
+										{
+											"referenceName": "DS_SRC_REST",
+											"type": "DatasetReference",
+											"parameters": {
+												"source_path": {
+													"value": "@pipeline().parameters.p_source_path",
+													"type": "Expression"
+												}
+											}
+										}
+									],
+									"outputs": [
+										{
+											"referenceName": "DS_TGT_ADLS_Landing_JSON",
+											"type": "DatasetReference",
+											"parameters": {
+												"target_path": {
+													"value": "@pipeline().parameters.p_source_path",
+													"type": "Expression"
+												},
+												"target_file_name": {
+													"value": "@pipeline().parameters.p_target_table",
+													"type": "Expression"
+												},
+												"target_file_format": {
+													"value": "@pipeline().parameters.p_file_format",
+													"type": "Expression"
+												}
+											}
+										}
+									]
+								},
+								{
+									"name": "SP_etl_audit_complete_REST_API",
+									"type": "SqlServerStoredProcedure",
+									"dependsOn": [
+										{
+											"activity": "CPY_REST_API_Load",
+											"dependencyConditions": [
+												"Succeeded"
+											]
+										}
+									],
+									"policy": {
+										"timeout": "0.12:00:00",
+										"retry": 0,
+										"retryIntervalInSeconds": 30,
+										"secureOutput": false,
+										"secureInput": false
+									},
+									"userProperties": [],
+									"typeProperties": {
+										"storedProcedureName": "[dbo].[SP_etl_audit_complete]",
+										"storedProcedureParameters": {
+											"config_id": {
+												"value": {
+													"value": "@pipeline().parameters.p_config_id",
+													"type": "Expression"
+												},
+												"type": "Int32"
+											},
+											"pipeline_run_id": {
+												"value": {
+													"value": "@pipeline().RunId",
+													"type": "Expression"
+												},
+												"type": "String"
+											},
+											"records_read": {
+												"value": {
+													"value": "@activity('CPY_REST_API_Load').output.dataRead",
+													"type": "Expression"
+												},
+												"type": "Int64"
+											},
+											"records_written": {
+												"value": {
+													"value": "@activity('CPY_REST_API_Load').output.dataWritten",
+													"type": "Expression"
+												},
+												"type": "Int64"
+											},
+											"status": {
+												"value": "SUCCESS",
+												"type": "String"
+											}
+										}
+									},
+									"linkedServiceName": {
+										"referenceName": "LS_AzureSQL",
+										"type": "LinkedServiceReference"
+									}
+								},
+								{
+									"name": "SP_etl_audit_complete_FAILED_REST_API",
+									"type": "SqlServerStoredProcedure",
+									"dependsOn": [
+										{
+											"activity": "CPY_REST_API_Load",
+											"dependencyConditions": [
+												"Failed"
+											]
+										}
+									],
+									"policy": {
+										"timeout": "0.12:00:00",
+										"retry": 0,
+										"retryIntervalInSeconds": 30,
+										"secureOutput": false,
+										"secureInput": false
+									},
+									"userProperties": [],
+									"typeProperties": {
+										"storedProcedureName": "[dbo].[SP_etl_audit_complete]",
+										"storedProcedureParameters": {
+											"config_id": {
+												"value": {
+													"value": "@pipeline().parameters.p_config_id",
+													"type": "Expression"
+												},
+												"type": "Int32"
+											},
+											"pipeline_run_id": {
+												"value": {
+													"value": "@pipeline().RunId",
+													"type": "Expression"
+												},
+												"type": "String"
+											},
+											"records_read": {
+												"value": {
+													"value": "@activity('CPY_REST_API_Load').output.dataRead",
+													"type": "Expression"
+												},
+												"type": "Int64"
+											},
+											"records_written": {
+												"value": {
+													"value": "@activity('CPY_REST_API_Load').output.dataWritten",
+													"type": "Expression"
+												},
+												"type": "Int64"
+											},
+											"status": {
+												"value": "FAILED",
+												"type": "String"
+											},
+											"error_message": {
+												"value": {
+													"value": "@activity('CPY_REST_API_Load').Error.Message",
+													"type": "Expression"
+												},
+												"type": "String"
+											}
+										}
+									},
+									"linkedServiceName": {
+										"referenceName": "LS_AzureSQL",
+										"type": "LinkedServiceReference"
 									}
 								}
 							]

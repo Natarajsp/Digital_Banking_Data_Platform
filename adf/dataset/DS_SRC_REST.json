@@ -1,0 +1,28 @@
+{
+	"name": "DS_SRC_REST",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_REST_API",
+			"type": "LinkedServiceReference",
+			"parameters": {
+				"source_path": {
+					"value": "@dataset().source_path",
+					"type": "Expression"
+				}
+			}
+		},
+		"parameters": {
+			"source_path": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "Json",
+		"typeProperties": {
+			"location": {
+				"type": "HttpServerLocation"
+			}
+		},
+		"schema": {}
+	}
+}
