@@ -31,6 +31,9 @@
 		},
 		"LS_LandingZone_SQL_DB_properties_typeProperties_url": {
 			"value": "https://azurestgaccount.dfs.core.windows.net/"
+		},
+		"LS_REST_API_properties_typeProperties_url": {
+			"value": "@{linkedService().source_path}"
 		}
 	}
 }
