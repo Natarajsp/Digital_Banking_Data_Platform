@@ -152,10 +152,12 @@
 		],
 		"parameters": {
 			"table_schema": {
-				"type": "string"
+				"type": "string",
+				"defaultValue": "dbo"
 			},
 			"table_name": {
-				"type": "string"
+				"type": "string",
+				"defaultValue": "etl_config"
 			}
 		},
 		"annotations": []
