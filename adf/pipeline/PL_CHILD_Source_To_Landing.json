@@ -90,7 +90,7 @@
 													"type": "Expression"
 												},
 												"target_file_name": {
-													"value": "@concat(pipeline().parameters.p_target_table, '_', pipeline().parameters.p_last_watermark)",
+													"value": "@concat(pipeline().parameters.p_target_table)",
 													"type": "Expression"
 												},
 												"target_file_format": {
@@ -352,7 +352,7 @@
 													"type": "Expression"
 												},
 												"target_file_name": {
-													"value": "@concat(pipeline().parameters.p_target_table, '_', pipeline().parameters.p_last_watermark)",
+													"value": "@concat(pipeline().parameters.p_target_table)",
 													"type": "Expression"
 												},
 												"target_file_format": {
